@@ -30,17 +30,18 @@ export default function Home() {
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     console.log("filtering advocates...");
-    searchTerm.current = e.target.value;
+    searchTerm.current = e.target.value.toLowerCase();
 
     const filteredAdvocates = advocates.filter((advocate: Advocate) => {
       return (
-        advocate.firstName.includes(searchTerm.current) ||
-        advocate.lastName.includes(searchTerm.current) ||
-        advocate.city.includes(searchTerm.current) ||
-        advocate.degree.includes(searchTerm.current) ||
-            //verify includes behavior on array
-        advocate.specialties.includes(searchTerm.current) ||
-        advocate.yearsOfExperience ===  Number.parseInt(searchTerm.current)
+        advocate.firstName.toLowerCase().includes(searchTerm.current.toLowerCase()) ||
+        advocate.lastName.toLowerCase().includes(searchTerm.current.toLowerCase()) ||
+        advocate.city.toLowerCase().includes(searchTerm.current.toLowerCase()) ||
+        advocate.degree.toLowerCase().includes(searchTerm.current.toLowerCase()) ||
+            //TODO: verify includes behavior on array
+        advocate.specialties.includes(searchTerm.current.toLowerCase()) ||
+            //TODO: partial match on phone numbers
+        advocate.yearsOfExperience ===  Number.parseInt(searchTerm.current.toLowerCase())
       );
     });
 
