@@ -13,8 +13,8 @@ interface Advocate {
 }
 
 export default function Home() {
-  const [advocates, setAdvocates] = useState([]);
-  const [filteredAdvocates, setFilteredAdvocates] = useState([]);
+  const [advocates, setAdvocates] = useState<Advocate[]>([]);
+  const [filteredAdvocates, setFilteredAdvocates] = useState<Advocate[]>([]);
   //useRef instead of useState because setFilteredAdvocates will trigger the re-render
   const searchTerm: MutableRefObject<string> = useRef<string>("")
 
@@ -28,24 +28,28 @@ export default function Home() {
     });
   }, []);
 
+  const searchAdvocates = (advocate: Advocate, searchTerm: string): boolean => {
+    return (
+      advocate.firstName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      advocate.lastName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      advocate.city.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      advocate.degree.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      advocate.specialties.some((specialty: string) => specialty.toLowerCase().includes(searchTerm.toLowerCase())) ||
+      advocate.yearsOfExperience ===  Number.parseInt(searchTerm.toLowerCase()) ||
+      //phoneNumber needs to be coerced to string before search
+      advocate.phoneNumber.toString().includes(searchTerm.toLowerCase())
+    );
+  }
+
   const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     console.log("filtering advocates...");
     searchTerm.current = e.target.value.toLowerCase();
 
-    const filteredAdvocates = advocates.filter((advocate: Advocate) => {
-      return (
-        advocate.firstName.toLowerCase().includes(searchTerm.current.toLowerCase()) ||
-        advocate.lastName.toLowerCase().includes(searchTerm.current.toLowerCase()) ||
-        advocate.city.toLowerCase().includes(searchTerm.current.toLowerCase()) ||
-        advocate.degree.toLowerCase().includes(searchTerm.current.toLowerCase()) ||
-        advocate.specialties.some((specialty: string) => specialty.toLowerCase().includes(searchTerm.current.toLowerCase())) ||
-        advocate.yearsOfExperience ===  Number.parseInt(searchTerm.current.toLowerCase()) ||
-        //phoneNumber needs to be coerced to string before search
-        advocate.phoneNumber.toString().includes(searchTerm.current.toLowerCase())
-      );
+    const matchedAdvocates: Advocate[] = advocates.filter((advocate: Advocate) => {
+      return searchAdvocates(advocate, searchTerm.current)
     });
 
-    setFilteredAdvocates(filteredAdvocates);
+    setFilteredAdvocates(matchedAdvocates);
   };
 
   const onClick = () => {
@@ -59,11 +63,15 @@ export default function Home() {
       <br />
       <br />
       <div>
+        {/*TODO: needs separator*/}
         <p>Search</p>
         <p>
+          {/*TODO: maybe hide when searchTerm is empty?*/}
           Searching for: <span id="search-term">{searchTerm.current}</span>
         </p>
         <input style={{ border: "1px solid black" }} onChange={onChange} />
+        {/*TODO: clear searchTerm on click*/}
+        {/*TODO: create button visually */}
         <button onClick={onClick}>Reset Search</button>
       </div>
       <br />
