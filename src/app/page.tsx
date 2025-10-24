@@ -38,9 +38,10 @@ export default function Home() {
         advocate.lastName.toLowerCase().includes(searchTerm.current.toLowerCase()) ||
         advocate.city.toLowerCase().includes(searchTerm.current.toLowerCase()) ||
         advocate.degree.toLowerCase().includes(searchTerm.current.toLowerCase()) ||
-        advocate.specialties.some((specialty: string) => specialty.toLowerCase().includes(searchTerm.current.toLowerCase()) )||
-            //TODO: partial match on phone numbers
-        advocate.yearsOfExperience ===  Number.parseInt(searchTerm.current.toLowerCase())
+        advocate.specialties.some((specialty: string) => specialty.toLowerCase().includes(searchTerm.current.toLowerCase())) ||
+        advocate.yearsOfExperience ===  Number.parseInt(searchTerm.current.toLowerCase()) ||
+        //phoneNumber needs to be coerced to string before search
+        advocate.phoneNumber.toString().includes(searchTerm.current.toLowerCase())
       );
     });
 
