@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, {MutableRefObject, useEffect, useRef, useState} from "react";
 
 interface Advocate {
     firstName: string;
@@ -15,6 +15,8 @@ interface Advocate {
 export default function Home() {
   const [advocates, setAdvocates] = useState([]);
   const [filteredAdvocates, setFilteredAdvocates] = useState([]);
+  //useRef instead of useState because setFilteredAdvocates will trigger the re-render
+  const searchTerm: MutableRefObject<string> = useRef<string>("")
 
   useEffect(() => {
     console.log("fetching advocates...");
@@ -27,19 +29,18 @@ export default function Home() {
   }, []);
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const searchTerm = e.target.value;
-
-    document.getElementById("search-term").innerHTML = searchTerm;
-
     console.log("filtering advocates...");
+    searchTerm.current = e.target.value;
+
     const filteredAdvocates = advocates.filter((advocate: Advocate) => {
       return (
-        advocate.firstName.includes(searchTerm) ||
-        advocate.lastName.includes(searchTerm) ||
-        advocate.city.includes(searchTerm) ||
-        advocate.degree.includes(searchTerm) ||
-        advocate.specialties.includes(searchTerm) ||
-        advocate.yearsOfExperience ===  Number.parseInt(searchTerm)
+        advocate.firstName.includes(searchTerm.current) ||
+        advocate.lastName.includes(searchTerm.current) ||
+        advocate.city.includes(searchTerm.current) ||
+        advocate.degree.includes(searchTerm.current) ||
+            //verify includes behavior on array
+        advocate.specialties.includes(searchTerm.current) ||
+        advocate.yearsOfExperience ===  Number.parseInt(searchTerm.current)
       );
     });
 
@@ -59,7 +60,7 @@ export default function Home() {
       <div>
         <p>Search</p>
         <p>
-          Searching for: <span id="search-term"></span>
+          Searching for: <span id="search-term">{searchTerm.current}</span>
         </p>
         <input style={{ border: "1px solid black" }} onChange={onChange} />
         <button onClick={onClick}>Reset Search</button>
