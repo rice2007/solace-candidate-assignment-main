@@ -66,7 +66,6 @@ export default function Home() {
         {/*TODO: needs separator*/}
         <p>Search</p>
         <p>
-          {/*TODO: maybe hide when searchTerm is empty?*/}
           Searching for: <span id="search-term">{searchTerm.current}</span>
         </p>
         <input style={{ border: "1px solid black" }} onChange={onChange} />
@@ -89,14 +88,15 @@ export default function Home() {
         <tbody>
           {filteredAdvocates.map((advocate: Advocate) => {
             return (
-              <tr>
+              // unique keys internally assist React with state management. ideally we would use a unique ID.
+              <tr key={"advocate-" + advocate.firstName + "-" + advocate.lastName + "-" + advocate.phoneNumber}>
                 <td>{advocate.firstName}</td>
                 <td>{advocate.lastName}</td>
                 <td>{advocate.city}</td>
                 <td>{advocate.degree}</td>
                 <td>
                   {advocate.specialties.map((s) => (
-                    <div>{s}</div>
+                    <div key={"specialty-" + advocate.firstName + "-" + advocate.lastName + "-" + advocate.specialties?.[0]}>{s}</div>
                   ))}
                 </td>
                 <td>{advocate.yearsOfExperience}</td>
