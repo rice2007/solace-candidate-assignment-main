@@ -71,7 +71,8 @@ export default function Home() {
         <input style={{ border: "1px solid black" }} onChange={onChange} />
         {/*TODO: clear searchTerm on click*/}
         {/*TODO: create button visually */}
-        <button onClick={onClick}>Reset Search</button>
+        <button onClick={onClick}
+          className="border-2 border-black">Reset Search</button>
       </div>
       <br />
       <br />
@@ -92,7 +93,8 @@ export default function Home() {
             return (
               // unique keys internally assist React with state management.
               // ideally we would use a unique ID or uniqueness constraints that match the database.
-              <tr key={"advocate-" + advocate.firstName + "-" + advocate.lastName + "-" + advocate.phoneNumber}>
+              <tr key={"advocate-" + advocate.firstName + "-" + advocate.lastName + "-" + advocate.phoneNumber}
+              className="border-2 border-black ">
                 <td>{advocate.firstName}</td>
                 <td>{advocate.lastName}</td>
                 <td>{advocate.city}</td>
